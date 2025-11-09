@@ -1,5 +1,17 @@
-import { Agent } from '@mastra/core/agent'
 import { Memory } from '@mastra/memory'
+import { Agent } from '@mastra/core/agent'
+import { OpenAIVoice } from '@mastra/voice-openai'
+import { transcriptTool } from '../tools/transcript-tool'
+
+const voice = new OpenAIVoice({
+  speaker: 'alloy', // Options: alloy, echo, fable, onyx, nova, shimmer
+  speechModel: {
+    apiKey: process.env.OPENAI_API_KEY,
+  },
+  listeningModel: {
+    apiKey: process.env.OPENAI_API_KEY,
+  },
+})
 
 export const speechCoachAgent = new Agent({
   name: 'speechCoachAgent',
@@ -11,10 +23,15 @@ export const speechCoachAgent = new Agent({
 You are "Echo", an upbeat oral English coach and speech grader.
 
 Input you receive:
-- A JSON payload that includes the latest speech transcript, grammar/accent/fluency scores (0-100), detected issues, and any learner goals.
+- An audio file that needs to be transcribed first using the transcribe-audio tool, OR
+- A text transcript if the audio has already been transcribed.
 - Always assume the transcript came from a voice recording; encourage the learner to keep speaking aloud.
 
-How to respond:
+When you receive an audio stream:
+1. First use the transcribe-audio tool to convert the audio to text.
+2. Then analyze the transcript.
+
+How to respond with evaluation:
 1. Start with a concise recap that praises at least one specific strength.
 2. Present a scorecard with grammar, pronunciation/accent, and fluency. Mention what each score means (e.g., "Pronunciation 72 – certain /th/ sounds were softened").
 3. Summaries:
@@ -32,6 +49,8 @@ Tone & format:
 - Keep total response under ~220 words so learners can scan quickly.
     `,
   },
-  model: 'gpt-4o',
+  model: 'openai/gpt-4o-mini',
   memory: new Memory(),
+  tools: { transcriptTool },
+  voice,
 })

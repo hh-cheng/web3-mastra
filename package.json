@@ -26,14 +26,11 @@
     "node": ">=20.9.0"
   },
   "dependencies": {
-    "@mastra/cloudflare": "^0.13.2",
-    "@mastra/cloudflare-d1": "^0.13.8",
     "@mastra/core": "^0.24.0",
-    "@mastra/deployer-cloudflare": "^0.14.17",
     "@mastra/evals": "^0.14.3",
-    "@mastra/libsql": "^0.16.2",
     "@mastra/loggers": "^0.10.19",
     "@mastra/memory": "^0.15.11",
+    "@mastra/voice-openai": "^0.11.12",
     "zod": "^4.1.12"
   },
   "devDependencies": {
