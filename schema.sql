@@ -1,6 +1,26 @@
 -- Mastra D1 Database Schema
--- This schema is used for storing Mastra observability, traces, scores, and other data
+-- This schema is used for storing Mastra observability, traces, scores, memory, and other data
 
+-- Memory tables for agent conversations
+CREATE TABLE IF NOT EXISTS memory_threads (
+  id TEXT PRIMARY KEY,
+  resource_id TEXT NOT NULL,
+  title TEXT,
+  metadata TEXT,
+  created_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now')),
+  updated_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now'))
+);
+
+CREATE TABLE IF NOT EXISTS memory_messages (
+  id TEXT PRIMARY KEY,
+  thread_id TEXT NOT NULL,
+  role TEXT NOT NULL,
+  content TEXT NOT NULL,
+  metadata TEXT,
+  created_at INTEGER NOT NULL DEFAULT (strftime('%s', 'now'))
+);
+
+-- Traces and observability tables
 CREATE TABLE IF NOT EXISTS traces (
   id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
@@ -50,6 +70,12 @@ CREATE TABLE IF NOT EXISTS evaluations (
 );
 
 -- Create indexes for better query performance
+CREATE INDEX IF NOT EXISTS idx_memory_threads_resource_id ON memory_threads(resource_id);
+CREATE INDEX IF NOT EXISTS idx_memory_threads_created_at ON memory_threads(created_at);
+
+CREATE INDEX IF NOT EXISTS idx_memory_messages_thread_id ON memory_messages(thread_id);
+CREATE INDEX IF NOT EXISTS idx_memory_messages_created_at ON memory_messages(created_at);
+
 CREATE INDEX IF NOT EXISTS idx_traces_name ON traces(name);
 CREATE INDEX IF NOT EXISTS idx_traces_type ON traces(type);
 CREATE INDEX IF NOT EXISTS idx_traces_created_at ON traces(created_at);
