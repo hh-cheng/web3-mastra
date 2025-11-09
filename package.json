@@ -1,0 +1,54 @@
+{
+  "name": "web3-mastra",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "prepare": "husky",
+    "dev": "mastra dev",
+    "build": "mastra build",
+    "start": "mastra start",
+    "deploy": "pnpm run build:worker && wrangler deploy",
+    "build:worker": "esbuild src/index.ts --bundle --format=esm --outfile=dist/index.js --platform=node --target=es2022 --external:cloudflare:* --external:node:*",
+    "preview": "wrangler dev",
+    "d1:create": "wrangler d1 create mastra-db",
+    "d1:migrate": "wrangler d1 execute mastra-db --local --file=./schema.sql",
+    "d1:migrate:prod": "wrangler d1 execute mastra-db --remote --file=./schema.sql",
+    "lint:check": "biome check ./src",
+    "lint": "biome check --write ./src"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@mastra/cloudflare": "^0.13.2",
+    "@mastra/cloudflare-d1": "^0.13.8",
+    "@mastra/core": "^0.24.0",
+    "@mastra/evals": "^0.14.3",
+    "@mastra/libsql": "^0.16.2",
+    "@mastra/loggers": "^0.10.19",
+    "@mastra/memory": "^0.15.11",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.4",
+    "@commitlint/config-conventional": "^20.0.0",
+    "@types/node": "^24.10.0",
+    "commitlint": "^20.1.0",
+    "esbuild": "^0.26.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.6",
+    "mastra": "^0.18.0",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.46.0"
+  },
+  "lint-staged": {
+    "**/*.{js,jsx,tsx,ts,json,jsonc,css}": [
+      "biome check --write --no-errors-on-unmatched"
+    ]
+  }
+}

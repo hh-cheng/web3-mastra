@@ -1,0 +1,17 @@
+name = "mastra-worker"
+main = "dist/index.js"
+compatibility_date = "2025-11-09"
+
+[vars]
+OPENAI_API_KEY = "your-key-here"
+
+# D1 Database binding for Mastra storage
+[[d1_databases]]
+binding = "MASTRA_DB"
+database_name = "mastra-db"
+database_id = "xxxx" # Will be created with: wrangler d1 create mastra-db
+
+# Optional: KV namespace for additional storage needs
+# kv_namespaces = [
+#   { binding = "MEMORY_STORE", id = "xxxx" }
+# ]
