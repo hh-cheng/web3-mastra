@@ -32,6 +32,6 @@ Tone & format:
 - Keep total response under ~220 words so learners can scan quickly.
     `,
   },
-  model: 'openai/gpt-4o-mini',
+  model: 'gpt-4o',
   memory: new Memory(),
 })

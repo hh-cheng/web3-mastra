@@ -145,7 +145,7 @@ async function scoreTranscript(
   metadata: { goal?: string; topic?: string },
 ): Promise<RawEvaluationResponse> {
   const payload = {
-    model: 'openai/gpt-4o-mini',
+    model: 'gpt-4o',
     temperature: 0.2,
     response_format: { type: 'json_object' },
     messages: [
